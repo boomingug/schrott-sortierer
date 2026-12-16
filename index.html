@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="description" content="Klaus' Schrott-Sortierer – das kostenlose 16-Bit Retro-Browsergame von Schrotthandel Schmitz in Zülpich. Hilf Chef Klaus beim Metallsortieren mit Magnetprobe &amp; Schmelzofen!">
+    <meta name="description" content="Klaus' Schrott-Sortierer – das kostenlose Retro-Browsergame von Schrotthandel Schmitz (Schrottplatz Zülpich). Hilf Chef Klaus beim Metallsortieren mit Magnetprobe &amp; Schmelzofen!">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://boomingug.github.io/schrott-sortierer/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="Schrotthandel Schmitz Zülpich">
-    <meta property="og:title" content="Klaus' Schrott-Sortierer – 16-Bit Retro-Game | Schrotthandel Schmitz Zülpich">
+    <meta property="og:title" content="Klaus' Schrott-Sortierer – Schrottplatz Zülpich | Schrotthandel Schmitz">
     <meta property="og:description" content="Hilf Schrottplatz-Chef Klaus 60 Sekunden beim Sortieren von Kupfer, Messing, V2A-Edelstahl, Alu &amp; Eisen – kostenlos spielbar auf Handy &amp; PC!">
     <meta property="og:url" content="https://boomingug.github.io/schrott-sortierer/">
     <meta property="og:image" content="https://boomingug.github.io/schrott-sortierer/game-preview.png">
     <meta property="og:image:width" content="2080">
     <meta property="og:image:height" content="1400">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Klaus' Schrott-Sortierer – Schrotthandel Schmitz Zülpich">
-    <meta name="twitter:description" content="Das kostenlose 16-Bit Retro-Browsergame von Schrotthandel Schmitz in Zülpich.">
+    <meta name="twitter:title" content="Klaus' Schrott-Sortierer – Schrottplatz Zülpich">
+    <meta name="twitter:description" content="Das kostenlose Browsergame von Schrotthandel Schmitz – Schrottplatz Zülpich.">
     <meta name="twitter:image" content="https://boomingug.github.io/schrott-sortierer/game-preview.png">
     <meta name="theme-color" content="#F67400">
     <script type="application/ld+json">
@@ -25,7 +25,7 @@
       "@context": "https://schema.org",
       "@type": "VideoGame",
       "name": "Klaus' Schrott-Sortierer",
-      "description": "Kostenloses 16-Bit Retro-Browsergame von Schrotthandel Schmitz in Zülpich rund um Altmetall-Sortierung, Magnetprobe, Verhüttung und geeichte Brückenwaage.",
+      "description": "Kostenloses Retro-Browsergame von Schrotthandel Schmitz (Schrottplatz Zülpich) rund um Altmetall-Sortierung, Magnetprobe, Verhüttung und geeichte Brückenwaage.",
       "inLanguage": "de",
       "genre": ["Arcade", "Retro", "Simulation"],
       "playMode": "SinglePlayer",
@@ -48,11 +48,11 @@
       }
     }
     </script>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23000000'/%3E%3Crect x='1' y='1' width='14' height='14' fill='none' stroke='%23F67400' stroke-width='2'/%3E%3Crect x='4' y='3' width='2' height='10' fill='%23F67400'/%3E%3Crect x='6' y='7' width='2' height='2' fill='%23F67400'/%3E%3Crect x='8' y='5' width='2' height='2' fill='%23F67400'/%3E%3Crect x='10' y='3' width='2' height='2' fill='%23F67400'/%3E%3Crect x='8' y='9' width='2' height='2' fill='%23F67400'/%3E%3Crect x='10' y='11' width='2' height='2' fill='%23F67400'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-    <title>Klaus' Schrott-Sortierer – 16-Bit Retro-Game | Schrotthandel Schmitz Zülpich</title>
+    <title>Klaus' Schrott-Sortierer – Schrottplatz Zülpich | Schrotthandel Schmitz</title>
     <style>
         /* ==========================================================================
            16-BIT PIXEL RETRO ARCADE THEME • SCHROTTHANDEL SCHMITZ CI
@@ -164,21 +164,25 @@
             gap: 10px;
         }
 
-        .brand-badge {
-            background: var(--brand-orange);
-            color: #000000;
-            font-family: var(--font-title);
-            font-size: 0.72rem;
-            padding: 7px 9px;
-            text-decoration: none;
-            border: 2px solid #ffffff;
-            box-shadow: 3px 3px 0 #7a3400;
+        .brand-logo-link {
+            display: block;
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px var(--brand-orange), 3px 3px 0 #000000;
             transition: transform 0.08s;
         }
 
-        .brand-badge:hover {
-            background: var(--brand-orange-hi);
-            transform: translate(-1px, -1px);
+        .brand-logo-link:hover {
+            transform: scale(1.06);
+        }
+
+        .brand-logo-link img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 50%;
         }
 
         .title-block h1 {
@@ -1272,10 +1276,12 @@
     <!-- TOP ARCADE HUD -->
     <header class="top-hud">
         <div class="brand-left">
-            <a href="https://www.schrotthandelschmitz.de" class="brand-badge" title="Zur Website von Schrotthandel Schmitz">SCHMITZ</a>
+            <a href="https://www.schrotthandelschmitz.de" class="brand-logo-link" title="Zur Website von Schrotthandel Schmitz">
+                <img src="logo.png" alt="Schrotthandel Klaus Schmitz Logo">
+            </a>
             <div class="title-block">
                 <h1>KLAUS' SCHROTT-SORTIERER</h1>
-                <p>16-BIT HOF-ARCADE • ZÜLPICH</p>
+                <p>SCHROTTPLATZ ZÜLPICH</p>
             </div>
         </div>
 
@@ -1429,7 +1435,7 @@
                     <img src="klaus.png" alt="Schrottplatz-Chef Klaus">
                 </div>
                 <div>
-                    <span class="modal-kicker">16-BIT HOF-ARCADE • ZÜLPICH</span>
+                    <span class="modal-kicker">SCHROTTPLATZ ZÜLPICH</span>
                     <h2>KLAUS' SCHROTT-SORTIERER</h2>
                     <div class="klaus-intro-bubble">
                         „Moin! Ich bin <strong>Klaus</strong>. Hilf mir 60 Sekunden beim Sortieren auf unserem Hof – für jedes richtige Teil gibt’s direkt Bares an der Kasse bei Laura!“
