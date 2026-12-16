@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="description" content="Klaus' Schrott-Sortierer – das kostenlose Retro-Browsergame von Schrotthandel Schmitz (Schrottplatz Zülpich). Hilf Chef Klaus beim Metallsortieren mit Magnetprobe &amp; Schmelzofen!">
+    <meta name="description" content="Klaus' Schrott-Sortierer – das kostenlose Retro-Browsergame von Schrotthandel Schmitz (Schrottplatz mit dem blauen Kran Zülpich). Hilf Chef Klaus beim Metallsortieren mit Magnetprobe &amp; Schmelzofen!">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://boomingug.github.io/schrott-sortierer/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_DE">
-    <meta property="og:site_name" content="Schrotthandel Schmitz Zülpich">
-    <meta property="og:title" content="Klaus' Schrott-Sortierer – Schrottplatz Zülpich | Schrotthandel Schmitz">
+    <meta property="og:site_name" content="Schrotthandel Schmitz – Schrottplatz mit dem blauen Kran Zülpich">
+    <meta property="og:title" content="Klaus' Schrott-Sortierer – Schrottplatz mit dem blauen Kran Zülpich">
     <meta property="og:description" content="Hilf Schrottplatz-Chef Klaus 60 Sekunden beim Sortieren von Kupfer, Messing, V2A-Edelstahl, Alu &amp; Eisen – kostenlos spielbar auf Handy &amp; PC!">
     <meta property="og:url" content="https://boomingug.github.io/schrott-sortierer/">
     <meta property="og:image" content="https://boomingug.github.io/schrott-sortierer/game-preview.png">
     <meta property="og:image:width" content="2080">
     <meta property="og:image:height" content="1400">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Klaus' Schrott-Sortierer – Schrottplatz Zülpich">
-    <meta name="twitter:description" content="Das kostenlose Browsergame von Schrotthandel Schmitz – Schrottplatz Zülpich.">
+    <meta name="twitter:title" content="Klaus' Schrott-Sortierer – Schrottplatz mit dem blauen Kran Zülpich">
+    <meta name="twitter:description" content="Das kostenlose Browsergame von Schrotthandel Schmitz – Schrottplatz mit dem blauen Kran Zülpich.">
     <meta name="twitter:image" content="https://boomingug.github.io/schrott-sortierer/game-preview.png">
     <meta name="theme-color" content="#F67400">
     <script type="application/ld+json">
@@ -25,7 +25,7 @@
       "@context": "https://schema.org",
       "@type": "VideoGame",
       "name": "Klaus' Schrott-Sortierer",
-      "description": "Kostenloses Retro-Browsergame von Schrotthandel Schmitz (Schrottplatz Zülpich) rund um Altmetall-Sortierung, Magnetprobe, Verhüttung und geeichte Brückenwaage.",
+      "description": "Kostenloses Retro-Browsergame von Schrotthandel Schmitz (Schrottplatz mit dem blauen Kran Zülpich) rund um Altmetall-Sortierung, Magnetprobe, Verhüttung und geeichte Brückenwaage.",
       "inLanguage": "de",
       "genre": ["Arcade", "Retro", "Simulation"],
       "playMode": "SinglePlayer",
@@ -35,7 +35,7 @@
       "image": "https://boomingug.github.io/schrott-sortierer/game-preview.png",
       "publisher": {
         "@type": "LocalBusiness",
-        "name": "Schrotthandel Schmitz",
+        "name": "Schrotthandel Schmitz – Schrottplatz mit dem blauen Kran Zülpich",
         "url": "https://www.schrotthandelschmitz.de",
         "telephone": "+491731884962",
         "address": {
@@ -52,7 +52,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-    <title>Klaus' Schrott-Sortierer – Schrottplatz Zülpich | Schrotthandel Schmitz</title>
+    <title>Klaus' Schrott-Sortierer – Schrottplatz mit dem blauen Kran Zülpich</title>
     <style>
         /* ==========================================================================
            16-BIT PIXEL RETRO ARCADE THEME • SCHROTTHANDEL SCHMITZ CI
@@ -392,11 +392,18 @@
             position: absolute;
             top: 4px;
             right: 18px;
-            width: 110px;
-            height: 76px;
-            opacity: 0.45;
+            width: 118px;
+            height: 82px;
+            opacity: 0.62;
             pointer-events: none;
             z-index: 1;
+            transform-origin: 20% 90%;
+            animation: craneSway 4.2s steps(6) infinite alternate;
+        }
+
+        @keyframes craneSway {
+            0% { transform: rotate(-2deg); }
+            100% { transform: rotate(3deg); }
         }
 
         /* KLAUS ROW: Portrait + Live RPG Speech Bubble */
@@ -421,13 +428,29 @@
             transition: border-color 0.15s;
         }
 
-        .klaus-frame img {
+        .klaus-frame img, .start-klaus img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: top center;
             image-rendering: pixelated;
             display: block;
+            transform-origin: center bottom;
+            animation: klausIdle 1.8s steps(3) infinite;
+        }
+
+        @keyframes klausIdle {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            50% { transform: translateY(-2px) scaleY(1.025); }
+        }
+
+        .klaus-frame.talking img {
+            animation: klausTalk 0.24s steps(2) 3;
+        }
+
+        @keyframes klausTalk {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-3px) scale(1.04, 0.98); }
         }
 
         .klaus-nametag {
@@ -438,31 +461,37 @@
             background: var(--brand-orange);
             color: #000000;
             font-family: var(--font-title);
-            font-size: 0.46rem;
+            font-size: 0.44rem;
             text-align: center;
             padding: 2px 0;
             border-top: 2px solid #000000;
+            z-index: 2;
         }
 
         .klaus-frame.happy {
             border-color: var(--green);
-            animation: klausNod 0.3s steps(3);
+            box-shadow: 0 0 0 2px var(--green), 4px 4px 0 #000000;
+            animation: klausCheer 0.42s steps(4);
         }
 
         .klaus-frame.angry {
             border-color: var(--red);
-            animation: klausShake 0.35s steps(4);
+            box-shadow: 0 0 0 2px var(--red), 4px 4px 0 #000000;
+            animation: klausShake 0.36s steps(4);
         }
 
-        @keyframes klausNod {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
+        @keyframes klausCheer {
+            0% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-6px) rotate(-3deg); }
+            55% { transform: translateY(-1px) rotate(3deg); }
+            80% { transform: translateY(-4px) rotate(0deg); }
+            100% { transform: translateY(0) rotate(0deg); }
         }
 
         @keyframes klausShake {
             0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            75% { transform: translateX(5px); }
+            25% { transform: translateX(-5px) rotate(-2deg); }
+            75% { transform: translateX(5px) rotate(2deg); }
         }
 
         .speech-bubble {
@@ -1281,7 +1310,7 @@
             </a>
             <div class="title-block">
                 <h1>KLAUS' SCHROTT-SORTIERER</h1>
-                <p>SCHROTTPLATZ ZÜLPICH</p>
+                <p>SCHROTTPLATZ MIT DEM BLAUEN KRAN ZÜLPICH</p>
             </div>
         </div>
 
@@ -1435,7 +1464,7 @@
                     <img src="klaus.png" alt="Schrottplatz-Chef Klaus">
                 </div>
                 <div>
-                    <span class="modal-kicker">SCHROTTPLATZ ZÜLPICH</span>
+                    <span class="modal-kicker">SCHROTTPLATZ MIT DEM BLAUEN KRAN ZÜLPICH</span>
                     <h2>KLAUS' SCHROTT-SORTIERER</h2>
                     <div class="klaus-intro-bubble">
                         „Moin! Ich bin <strong>Klaus</strong>. Hilf mir 60 Sekunden beim Sortieren auf unserem Hof – für jedes richtige Teil gibt’s direkt Bares an der Kasse bei Laura!“
@@ -2029,11 +2058,17 @@
             return Math.max(0, Math.round((state.correctCount / total) * 100));
         }
 
+        let klausResetTimer = null;
         function setKlaus(text, mood) {
             el.klausSpeech.textContent = text;
             el.klausBubble.classList.remove('mood-ok', 'mood-err', 'mood-warn');
-            el.klausFrame.classList.remove('happy', 'angry');
+            el.klausFrame.classList.remove('happy', 'angry', 'talking');
+            if (klausResetTimer) {
+                clearTimeout(klausResetTimer);
+                klausResetTimer = null;
+            }
             void el.klausFrame.offsetWidth;
+            el.klausFrame.classList.add('talking');
             if (mood === 'ok') {
                 el.klausImg.src = 'klaus.png';
                 el.klausBubble.classList.add('mood-ok');
@@ -2042,6 +2077,10 @@
                 el.klausImg.src = 'klaus-stern.png';
                 el.klausBubble.classList.add('mood-err');
                 el.klausFrame.classList.add('angry');
+                klausResetTimer = setTimeout(() => {
+                    el.klausImg.src = 'klaus.png';
+                    el.klausFrame.classList.remove('angry');
+                }, 1150);
             } else if (mood === 'warn') {
                 el.klausImg.src = 'klaus.png';
                 el.klausBubble.classList.add('mood-warn');
