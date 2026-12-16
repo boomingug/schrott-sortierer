@@ -1432,7 +1432,7 @@
                     <span class="modal-kicker">16-BIT HOF-ARCADE • ZÜLPICH</span>
                     <h2>KLAUS' SCHROTT-SORTIERER</h2>
                     <div class="klaus-intro-bubble">
-                        „Moin! Ich bin <strong>Klaus</strong>. Hilf mir 60 Sekunden beim Sortieren auf unserem Hof – für jedes richtige Teil gibt’s direkt Bares am neuen Empfangsbereich!“
+                        „Moin! Ich bin <strong>Klaus</strong>. Hilf mir 60 Sekunden beim Sortieren auf unserem Hof – für jedes richtige Teil gibt’s direkt Bares an der Kasse bei Laura!“
                     </div>
                 </div>
             </div>
@@ -1556,7 +1556,7 @@
                 </div>
 
                 <div class="stamp-ok" id="klausEndQuote">
-                    💶 „Saubere Arbeit! Komm gern mit echtem Schrott vorbei!“ – Klaus
+                    💶 „Saubere Arbeit! Hol dir dein Bares an der Kasse bei Laura ab!“ – Klaus
                 </div>
             </div>
 
@@ -2307,16 +2307,16 @@
 
             const purity = calcPurity();
             let rank = 'HOF-NEULING';
-            let quote = '💶 „Guter Start! Beim nächsten Mal knackst du die 100 €!“ – Klaus';
+            let quote = '💶 „Guter Start! Ab zur Kasse zu Laura – beim nächsten Mal knackst du die 100 €!“ – Klaus';
             if (state.cash >= 280 && purity >= 85) {
                 rank = 'ZÜLPICHER SCHROTT-MEISTER';
-                quote = '💶 „Weltklasse! Du könntest direkt bei mir auf dem Hof anfangen!“ – Klaus';
+                quote = '💶 „Weltklasse! Laura an der Kasse zahlt dir direkt aus – top Job!“ – Klaus';
             } else if (state.cash >= 160) {
                 rank = 'METALL-PROFI';
-                quote = '💶 „Stark sortiert! Komm gern auch mit echtem Schrott vorbei!“ – Klaus';
+                quote = '💶 „Stark sortiert! Hol dir dein Bares an der Kasse bei Laura ab!“ – Klaus';
             } else if (state.cash >= 70) {
                 rank = 'FLEISSIGER SORTIERER';
-                quote = '💶 „Ordentliche Fuhre! Noch eine Runde für den Highscore?“ – Klaus';
+                quote = '💶 „Ordentliche Fuhre! Ab zur Kasse zu Laura – oder noch eine Runde?“ – Klaus';
             }
 
             el.receiptNumber.textContent = 'BELEG #' + (5390 + Math.floor(Math.random() * 600));
