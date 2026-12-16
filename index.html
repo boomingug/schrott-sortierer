@@ -1331,8 +1331,8 @@
         <!-- KLAUS BOSS PORTRAIT + LIVE SPEECH BUBBLE -->
         <section class="klaus-bar" aria-label="Schrottplatz-Chef Klaus">
             <div class="klaus-frame" id="klausFrame">
-                <img src="klaus.png" alt="Klaus – Chef von Schrotthandel Schmitz">
-                <div class="klaus-nametag">KLAUS</div>
+                <img src="klaus.png" id="klausImg" alt="Klaus – Chef von Schrotthandel Schmitz">
+                <div class="klaus-nametag">KLAUS • CHEF</div>
             </div>
             <div class="speech-bubble" id="klausBubble">
                 <span class="speech-speaker">CHEF KLAUS SAGT:</span>
@@ -1973,6 +1973,7 @@
             yardArena: $('yardArena'),
             conveyorTrack: $('conveyorTrack'),
             klausFrame: $('klausFrame'),
+            klausImg: $('klausImg'),
             klausBubble: $('klausBubble'),
             klausSpeech: $('klausSpeech'),
             nextItemSvg: $('nextItemSvg'),
@@ -2028,13 +2029,18 @@
             el.klausFrame.classList.remove('happy', 'angry');
             void el.klausFrame.offsetWidth;
             if (mood === 'ok') {
+                el.klausImg.src = 'klaus.png';
                 el.klausBubble.classList.add('mood-ok');
                 el.klausFrame.classList.add('happy');
             } else if (mood === 'err') {
+                el.klausImg.src = 'klaus-stern.png';
                 el.klausBubble.classList.add('mood-err');
                 el.klausFrame.classList.add('angry');
             } else if (mood === 'warn') {
+                el.klausImg.src = 'klaus.png';
                 el.klausBubble.classList.add('mood-warn');
+            } else {
+                el.klausImg.src = 'klaus.png';
             }
         }
 
