@@ -320,23 +320,33 @@
             z-index: 1;
         }
 
-        /* Gently swaying Blue Crane in Zülpich */
+        /* Prominent iconic Blue Scrap Crane clearly visible in gameplay! */
         .crane-svg {
             position: absolute;
-            top: 2px;
-            right: 12px;
-            width: 96px;
-            height: 68px;
-            opacity: 0.65;
+            top: 84px;
+            right: 14px;
+            width: 148px;
+            height: 112px;
+            opacity: 1;
             pointer-events: none;
-            z-index: 1;
-            transform-origin: 20% 90%;
-            animation: craneSway 4.2s steps(6) infinite alternate;
+            z-index: 3;
+            transform-origin: 78% 88%;
+            filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.55));
+            animation: craneSway 3.6s steps(6) infinite alternate;
+        }
+
+        .crane-svg.crane-grab {
+            animation: craneGrab 0.45s steps(4);
         }
 
         @keyframes craneSway {
             0% { transform: rotate(-2deg); }
             100% { transform: rotate(3deg); }
+        }
+
+        @keyframes craneGrab {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            45% { transform: translateY(6px) rotate(-5deg); }
         }
 
         /* KLAUS ROW */
@@ -1119,7 +1129,7 @@
             .led-pill { padding: 2px 5px; }
             .led-num { font-size: 0.56rem; }
             .px-meter { display: none; }
-            .crane-svg { width: 70px; height: 50px; right: 4px; }
+            .crane-svg { top: 72px; right: 6px; width: 108px; height: 82px; opacity: 0.95; }
             .klaus-bar { padding: 6px 8px 2px; gap: 8px; }
             .klaus-frame { width: 52px; height: 62px; }
             .speech-bubble { min-height: 46px; padding: 5px 8px; }
@@ -1201,17 +1211,34 @@
         <div class="sky-dither"></div>
         <div class="yard-road"></div>
 
-        <!-- Blue Crane Silhouette -->
-        <svg class="crane-svg" viewBox="0 0 28 20" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="2" y="14" width="4" height="6" fill="#1e3a5f"/>
-            <rect x="4" y="10" width="4" height="4" fill="#2b5280"/>
-            <rect x="7" y="6" width="5" height="4" fill="#2b5280"/>
-            <rect x="11" y="3" width="6" height="3" fill="#3a6ba3"/>
-            <rect x="16" y="4" width="6" height="2" fill="#3a6ba3"/>
-            <rect x="21" y="6" width="1" height="5" fill="#1e293b"/>
-            <rect x="19" y="11" width="5" height="2" fill="#3a6ba3"/>
-            <rect x="18" y="13" width="2" height="3" fill="#2b5280"/>
-            <rect x="23" y="13" width="2" height="3" fill="#2b5280"/>
+        <!-- Iconic Blue Scrap Crane (Schrottplatz mit dem blauen Kran Zülpich) -->
+        <svg class="crane-svg" id="blueCrane" viewBox="0 0 44 34" shape-rendering="crispEdges" aria-hidden="true">
+            <!-- Base & Cab on the right -->
+            <rect x="26" y="27" width="16" height="5" fill="#1e293b"/>
+            <rect x="28" y="29" width="3" height="3" fill="#0f172a"/>
+            <rect x="37" y="29" width="3" height="3" fill="#0f172a"/>
+            <rect x="27" y="19" width="14" height="8" fill="#1d4ed8"/>
+            <rect x="28" y="20" width="12" height="6" fill="#2563eb"/>
+            <rect x="29" y="21" width="5" height="4" fill="#bae6fd"/>
+            <rect x="35" y="22" width="4" height="2" fill="#F67400"/>
+            <!-- Hydraulic Boom reaching left into sky -->
+            <rect x="24" y="14" width="6" height="6" fill="#1d4ed8"/>
+            <rect x="25" y="15" width="4" height="4" fill="#3b82f6"/>
+            <rect x="20" y="9" width="7" height="6" fill="#1d4ed8"/>
+            <rect x="21" y="10" width="5" height="4" fill="#3b82f6"/>
+            <rect x="14" y="5" width="9" height="5" fill="#1d4ed8"/>
+            <rect x="15" y="6" width="7" height="3" fill="#60a5fa"/>
+            <rect x="7" y="4" width="10" height="4" fill="#1d4ed8"/>
+            <rect x="8" y="5" width="8" height="2" fill="#60a5fa"/>
+            <!-- Cable & Orange-Peel Scrap Grabber Claw -->
+            <rect x="8" y="8" width="2" height="6" fill="#0f172a"/>
+            <rect x="6" y="14" width="6" height="3" fill="#1d4ed8"/>
+            <rect x="7" y="15" width="4" height="1" fill="#93c5fd"/>
+            <rect x="4" y="17" width="2" height="5" fill="#2563eb"/>
+            <rect x="8" y="17" width="2" height="5" fill="#1e40af"/>
+            <rect x="12" y="17" width="2" height="5" fill="#2563eb"/>
+            <rect x="5" y="22" width="2" height="2" fill="#0f172a"/>
+            <rect x="11" y="22" width="2" height="2" fill="#0f172a"/>
         </svg>
 
         <!-- ANIMATED KLAUS + WITTY SPEECH BUBBLE -->
@@ -1601,37 +1628,58 @@
                 '„Kupfer wie aus dem Bilderbuch – da glänzen sogar meinem blauen Kran die Augen!“',
                 '„Das Gold von Zülpich! Laura zählt an der Kasse schon die großen Scheine!“',
                 '„Sauber! Blankes Kupfer riech ich 50 Meter gegen den Wind!“',
-                '„Uiuiui, feinstes Kupfer – da geht die Kasse gleich von alleine auf!“'
+                '„Uiuiui, feinstes Kupfer – da geht die Kasse gleich von alleine auf!“',
+                '„Junge, Junge! Für das Kupfer schenkt Laura dir fast noch ’nen Keks dazu!“',
+                '„Rötlich, schwer, teuer – mein Lieblingsdreiklang auf dem Schrottplatz!“',
+                '„Kupfer richtig drin! Da macht sogar die Brückenwaage ’nen Freudensprung!“',
+                '„Top! Wenn das so weitergeht, kauf ich mir noch ’nen zweiten blauen Kran!“'
             ],
             messing: [
                 '„Messing glänzt, Kasse klingelt – genau mein Humor!“',
                 '„Zink, Zinn, Messing – du kennst dich ja aus wie ein alter Hase!“',
                 '„Sauber wegsortiert! Dachdecker-Kalle trinkt heut ’nen Kaffee auf uns!“',
-                '„Top! Für sowas steht man morgens in Zülpich gerne auf!“'
+                '„Top! Für sowas steht man morgens in Zülpich gerne auf!“',
+                '„Zinn wiegt fast nix, aber zahlt wie ein König – stark erkannt!“',
+                '„Goldgelbes Messing! Fast zu schade zum Einschmelzen – aber nur fast!“',
+                '„Volltreffer! Buntmetall ist eben doch die schönste Farbe!“',
+                '„Messing & Zink im richtigen Pott – du sparst mir heut ’ne Stunde Nachsortieren!“'
             ],
             edelalu: [
                 '„V2A & Alu erkannt – kein Magnet, kein Problem!“',
                 '„Leicht wie ’ne Feder, aber bringt ordentlich Knete auf der Waage!“',
                 '„Alufelge ohne Gummi – so lieben wir das auf dem Hof!“',
-                '„Blitzblank sortiert! Du hast echt ein Händchen für edles Zeug!“'
+                '„Blitzblank sortiert! Du hast echt ein Händchen für edles Zeug!“',
+                '„Silbrig & unmagnetisch? Boom, Volltreffer im Fach [3]!“',
+                '„Alu geht ab wie Schmitz’ Katze – im wahrsten Sinne des Wortes!“',
+                '„Edelstahl vom Feinsten! Der Magnet hat grad beleidigt aufgegeben!“',
+                '„Sauberes Alu! Da freut sich sogar der blaue Kran über das leichte Gewicht!“'
             ],
             eisenblei: [
                 '„KLONK! Der blaue Kran schnappt sich das Eisen wie nix!“',
                 '„Schweres Eisen auf die Brückenwaage – da knackt die Anzeige!“',
                 '„Heb dir bloß keinen Bruch beim Blei – das zieht ordentlich runter!“',
-                '„Ordentlich Gewicht! Mein Kran schnurrt heute wie ein Kätzchen!“'
+                '„Ordentlich Gewicht! Mein blauer Kran schnurrt heute wie ein Kätzchen!“',
+                '„RUMMS! Das hat man bis zur Blatzheimer Straße gehört!“',
+                '„Massiver Stahl! Wer braucht schon Fitnessstudio, wenn man bei Schmitz sortiert?“',
+                '„Perfekt! Eisen rein, Kran drüber, fertig ist die Laube!“',
+                '„Schweres Zeug, starke Nerven – genau so mag ich das!“'
             ],
             reject: [
                 '„Haha, nicht mit mir! Ab zurück in den Kofferraum mit dem E-Schrott!“',
                 '„Gute Augen! Waschmaschinen waschen woanders, nicht bei Schmitz!“',
                 '„Röhrenfernseher?! Wir machen Metall, kein Retro-Kino in Zülpich!“',
                 '„Mikrowelle abgewiesen! Dein Mittagessen bleibt heut kalt, Kollege!“',
-                '„Erwischt! Der dachte wohl, Klaus merkt das nicht – denkste!“'
+                '„Erwischt! Der dachte wohl, Klaus merkt das nicht – denkste!“',
+                '„Toaster abgelehnt! Frühstück machen wir hier ohne E-Schrott!“',
+                '„Schön versucht, Freundchen! Elektrogeräte fahren direkt wieder vom Hof!“',
+                '„Adleraugen! Kein Kabelsalat aus der Küche auf meinem schönen Hof!“'
             ],
             streak: [
                 '„Bist du heimlich vom Fach?! Du sortierst schneller als mein blauer Kran!“',
                 '„Feuer frei! Laura kommt an der Kasse kaum noch hinterher!“',
-                '„Wahnsinn! Noch so ’ne Serie und ich druck dir ’ne eigene Latzhose!“'
+                '„Wahnsinn! Noch so ’ne Serie und ich druck dir ’ne eigene Latzhose!“',
+                '„Halt die Luft an! Zülpich hat ’nen neuen Sortier-Weltmeister!“',
+                '„Läuft wie geschmiert! Hast du heut Morgen extra starken Kaffee gehabt?“'
             ]
         };
 
@@ -1640,13 +1688,29 @@
             '„Halt Stopp! Wenn Laura das sieht, gibt’s keinen Kaffee → ab in {BIN}!“',
             '„Oha, mein Herz! Nächstes Mal kurz den Magnet [M] dranhalten → {BIN}!“',
             '„Knapp daneben ist auch vorbei! {ITEM} wollte unbedingt in {BIN}!“',
-            '„Nee Kollege, da hätt ich fast meinen Kaffee verschüttet → {BIN}!“'
+            '„Nee Kollege, da hätt ich fast meinen Kaffee verschüttet → {BIN}!“',
+            '„Ui, das knirscht! {ITEM} guckt schon ganz traurig – das gehört in {BIN}!“',
+            '„Passiert den Besten! Merken für gleich: {ITEM} → {BIN}!“',
+            '„Äh, falsche Kiste! Ich hol kurz den blauen Kran zum Umräumen → {BIN}!“'
         ];
 
         const KLAUS_BAD_ESCHROTT = [
             '„HALT! Du hast grad ’nen {ITEM} auf den Hof gelassen! E-Schrott immer rot auf [5]!“',
             '„Oh nein! {ITEM} im Metallcontainer?! Sofort rot auf [5] ABWEISEN!“',
-            '„Stopp! {ITEM} gehört nicht auf den Schrottplatz – nächstes Mal [5] ABWEISEN!“'
+            '„Stopp! {ITEM} gehört nicht auf den Schrottplatz – nächstes Mal [5] ABWEISEN!“',
+            '„Alarm auf dem Hof! {ITEM} ist E-Schrott – immer ab in die rote [5]!“'
+        ];
+
+        const KLAUS_MAGNET_YES = [
+            '„KLACK! Der Magnet lässt gar nicht mehr los → ab in [4] EISEN & BLEI!“',
+            '„ZACK! Klebt wie Pattex – 100 % magnetisches Eisen → Fach [4]!“',
+            '„BÄM! Magnet schnappt zu! Ab damit in [4] EISEN & BLEI!“'
+        ];
+
+        const KLAUS_MAGNET_NO = [
+            '„NIX! Fällt einfach ab → Kupfer [1], Messing/Zink [2], V2A/Alu [3] oder Blei [4]!“',
+            '„Kein Mucks am Magneten! Das ist edles Buntmetall, V2A/Alu [1–3] oder Walzblei [4]!“',
+            '„Magnet rutscht ab wie auf Eis → schau auf die Farbe: Fach [1], [2] oder [3]!“'
         ];
 
         const lastLineByPool = {};
@@ -1766,7 +1830,7 @@
             hudCash: $('hudCash'), hudStreak: $('hudStreak'), hudTimer: $('hudTimer'), hudWeight: $('hudWeight'),
             smeltBarFill: $('smeltBarFill'), btnTriggerSmelt: $('btnTriggerSmelt'),
             btnAudioToggle: $('btnAudioToggle'), btnLexiconHud: $('btnLexiconHud'),
-            yardArena: $('yardArena'), klausFrame: $('klausFrame'), klausImg: $('klausImg'),
+            yardArena: $('yardArena'), blueCrane: $('blueCrane'), klausFrame: $('klausFrame'), klausImg: $('klausImg'),
             klausBubble: $('klausBubble'), klausSpeech: $('klausSpeech'),
             truckPanel: $('truckPanel'), truckSprite: $('truckSprite'), driverName: $('driverName'), driverQuote: $('driverQuote'),
             activeScrapCard: $('activeScrapCard'), magnetStamp: $('magnetStamp'),
@@ -1909,14 +1973,14 @@
                 el.magnetResult.textContent = '🧲 KLEBT! → [4]';
                 el.magnetStamp.className = 'magnet-stamp show-mag';
                 el.magnetStamp.textContent = '🧲 KLEBT! → [4] EISEN & BLEI';
-                setKlaus('„KLACK! Der Magnet lässt gar nicht mehr los → ab in [4] EISEN & BLEI!“', 'warn');
+                setKlaus(pickFresh('mag_y', KLAUS_MAGNET_YES), 'warn');
             } else {
                 sfx.magnet(false);
                 el.magnetResult.className = 'magnet-readout no-mag';
                 el.magnetResult.textContent = '✓ KLEBT NICHT!';
                 el.magnetStamp.className = 'magnet-stamp show-nomag';
                 el.magnetStamp.textContent = '✓ NICHT MAGNETISCH → [1–3] (oder Blei)';
-                setKlaus('„NIX! Fällt einfach ab → Kupfer [1], Messing/Zink [2], V2A/Alu [3] oder Blei [4]!“', 'ok');
+                setKlaus(pickFresh('mag_n', KLAUS_MAGNET_NO), 'ok');
             }
         }
 
@@ -1928,6 +1992,12 @@
             if (chosenBin === item.bin) {
                 sfx.good();
                 state.correctCount++;
+                // Animate the blue crane grabbing the sorted load!
+                if (el.blueCrane) {
+                    el.blueCrane.classList.remove('crane-grab');
+                    void el.blueCrane.offsetWidth;
+                    el.blueCrane.classList.add('crane-grab');
+                }
                 const mult = Math.min(3, 1 + Math.floor(state.streak / 4) * 0.25);
 
                 if (item.isReject) {
@@ -2033,6 +2103,9 @@
             state.timerId = setInterval(() => {
                 if (!state.isRunning || state.isPaused) return;
                 state.timeLeft--;
+                if (state.timeLeft === 10) {
+                    setKlaus('„10 Sekunden noch! Gib Gas, gleich macht Laura die Kasse zu!“', 'warn');
+                }
                 renderHUD();
                 if (state.timeLeft <= 0) finishGame();
             }, 1000);
