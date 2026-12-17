@@ -513,6 +513,40 @@
             z-index: 1;
         }
 
+        /* Two animated 16-bit orange forklifts driving around the scrapyard */
+        .forklift {
+            position: absolute;
+            width: 68px;
+            height: 42px;
+            pointer-events: none;
+            z-index: 2;
+            image-rendering: pixelated;
+            filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.5));
+        }
+
+        .forklift-1 {
+            bottom: 43%;
+            left: -80px;
+            animation: driveRight 14s linear infinite;
+        }
+
+        .forklift-2 {
+            bottom: 11%;
+            right: -80px;
+            animation: driveLeft 18s linear infinite;
+            animation-delay: -6s;
+        }
+
+        @keyframes driveRight {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(820px + 160px)); }
+        }
+
+        @keyframes driveLeft {
+            0% { transform: translateX(0) scaleX(-1); }
+            100% { transform: translateX(calc(-820px - 160px)) scaleX(-1); }
+        }
+
         .delivery-row {
             position: relative;
             z-index: 5;
@@ -1130,6 +1164,9 @@
             .led-num { font-size: 0.56rem; }
             .px-meter { display: none; }
             .crane-svg { top: 72px; right: 6px; width: 108px; height: 82px; opacity: 0.95; }
+            .forklift { width: 52px; height: 32px; }
+            .forklift-1 { bottom: 48%; }
+            .forklift-2 { bottom: 6%; }
             .klaus-bar { padding: 6px 8px 2px; gap: 8px; }
             .klaus-frame { width: 52px; height: 62px; }
             .speech-bubble { min-height: 46px; padding: 5px 8px; }
@@ -1210,6 +1247,61 @@
     <main class="yard-stage" id="yardArena">
         <div class="sky-dither"></div>
         <div class="yard-road"></div>
+
+        <!-- Two Orange Forklifts Driving Around the Scrapyard -->
+        <svg class="forklift forklift-1" viewBox="0 0 34 21" shape-rendering="crispEdges" aria-hidden="true">
+            <!-- Counterweight & Orange Body -->
+            <rect x="2" y="10" width="14" height="6" fill="#d95b00"/>
+            <rect x="3" y="11" width="12" height="4" fill="#F67400"/>
+            <rect x="2" y="12" width="3" height="4" fill="#1e293b"/>
+            <!-- Roll-Cage Cab & Driver -->
+            <rect x="5" y="4" width="1" height="6" fill="#0f172a"/>
+            <rect x="13" y="4" width="1" height="6" fill="#0f172a"/>
+            <rect x="5" y="3" width="9" height="1" fill="#0f172a"/>
+            <rect x="8" y="2" width="2" height="1" fill="#ffd43b"/>
+            <rect x="8" y="6" width="3" height="2" fill="#f5c6a5"/>
+            <rect x="8" y="5" width="3" height="1" fill="#F67400"/>
+            <rect x="7" y="8" width="4" height="2" fill="#1e293b"/>
+            <!-- Black Mast & Lifting Forks -->
+            <rect x="16" y="3" width="2" height="14" fill="#0f172a"/>
+            <rect x="18" y="14" width="12" height="2" fill="#334155"/>
+            <!-- Pallet & Copper Scrap Load -->
+            <rect x="20" y="12" width="10" height="2" fill="#92400e"/>
+            <rect x="21" y="9" width="8" height="3" fill="#ea580c"/>
+            <rect x="22" y="8" width="5" height="2" fill="#fb923c"/>
+            <!-- Wheels -->
+            <rect x="4" y="15" width="4" height="4" fill="#0f172a"/>
+            <rect x="5" y="16" width="2" height="2" fill="#94a3b8"/>
+            <rect x="12" y="14" width="5" height="5" fill="#0f172a"/>
+            <rect x="14" y="16" width="2" height="2" fill="#94a3b8"/>
+        </svg>
+
+        <svg class="forklift forklift-2" viewBox="0 0 34 21" shape-rendering="crispEdges" aria-hidden="true">
+            <!-- Counterweight & Orange Body -->
+            <rect x="2" y="10" width="14" height="6" fill="#d95b00"/>
+            <rect x="3" y="11" width="12" height="4" fill="#F67400"/>
+            <rect x="2" y="12" width="3" height="4" fill="#1e293b"/>
+            <!-- Roll-Cage Cab & Driver -->
+            <rect x="5" y="4" width="1" height="6" fill="#0f172a"/>
+            <rect x="13" y="4" width="1" height="6" fill="#0f172a"/>
+            <rect x="5" y="3" width="9" height="1" fill="#0f172a"/>
+            <rect x="8" y="2" width="2" height="1" fill="#ffd43b"/>
+            <rect x="8" y="6" width="3" height="2" fill="#f5c6a5"/>
+            <rect x="8" y="5" width="3" height="1" fill="#1e293b"/>
+            <rect x="7" y="8" width="4" height="2" fill="#0284c7"/>
+            <!-- Black Mast & Lifting Forks -->
+            <rect x="16" y="3" width="2" height="14" fill="#0f172a"/>
+            <rect x="18" y="14" width="12" height="2" fill="#334155"/>
+            <!-- Metal Scrap Crate Load -->
+            <rect x="20" y="9" width="10" height="5" fill="#475569"/>
+            <rect x="21" y="10" width="8" height="3" fill="#64748b"/>
+            <rect x="22" y="7" width="6" height="2" fill="#cbd5e1"/>
+            <!-- Wheels -->
+            <rect x="4" y="15" width="4" height="4" fill="#0f172a"/>
+            <rect x="5" y="16" width="2" height="2" fill="#94a3b8"/>
+            <rect x="12" y="14" width="5" height="5" fill="#0f172a"/>
+            <rect x="14" y="16" width="2" height="2" fill="#94a3b8"/>
+        </svg>
 
         <!-- Iconic Blue Scrap Crane (Schrottplatz mit dem blauen Kran Zülpich) -->
         <svg class="crane-svg" id="blueCrane" viewBox="0 0 44 34" shape-rendering="crispEdges" aria-hidden="true">
