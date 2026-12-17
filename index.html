@@ -513,38 +513,39 @@
             z-index: 1;
         }
 
-        /* Two animated 16-bit orange forklifts driving around the scrapyard */
+        /* Two animated 16-bit orange forklifts driving in open yard lanes */
         .forklift {
             position: absolute;
-            width: 68px;
-            height: 42px;
+            width: 78px;
+            height: 48px;
             pointer-events: none;
-            z-index: 2;
+            z-index: 5;
             image-rendering: pixelated;
-            filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.5));
+            filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.55));
         }
 
         .forklift-1 {
-            bottom: 43%;
-            left: -80px;
-            animation: driveRight 14s linear infinite;
+            top: 35%;
+            left: -90px;
+            animation: driveRight 12s linear infinite;
+            animation-delay: -3s;
         }
 
         .forklift-2 {
-            bottom: 11%;
-            right: -80px;
-            animation: driveLeft 18s linear infinite;
-            animation-delay: -6s;
+            bottom: 132px;
+            right: -90px;
+            animation: driveLeft 15s linear infinite;
+            animation-delay: -5s;
         }
 
         @keyframes driveRight {
             0% { transform: translateX(0); }
-            100% { transform: translateX(calc(820px + 160px)); }
+            100% { transform: translateX(calc(820px + 180px)); }
         }
 
         @keyframes driveLeft {
             0% { transform: translateX(0) scaleX(-1); }
-            100% { transform: translateX(calc(-820px - 160px)) scaleX(-1); }
+            100% { transform: translateX(calc(-820px - 180px)) scaleX(-1); }
         }
 
         .delivery-row {
@@ -1164,9 +1165,9 @@
             .led-num { font-size: 0.56rem; }
             .px-meter { display: none; }
             .crane-svg { top: 72px; right: 6px; width: 108px; height: 82px; opacity: 0.95; }
-            .forklift { width: 52px; height: 32px; }
-            .forklift-1 { bottom: 48%; }
-            .forklift-2 { bottom: 6%; }
+            .forklift { width: 58px; height: 36px; }
+            .forklift-1 { top: 24%; }
+            .forklift-2 { bottom: 168px; }
             .klaus-bar { padding: 6px 8px 2px; gap: 8px; }
             .klaus-frame { width: 52px; height: 62px; }
             .speech-bubble { min-height: 46px; padding: 5px 8px; }
