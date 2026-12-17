@@ -513,49 +513,56 @@
             gap: 12px;
         }
 
-        /* Customer & Truck Panel (Left) */
+        /* Customer & Truck — Frameless directly on the paved yard! */
         .truck-panel {
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 158px;
+            width: 196px;
             flex-shrink: 0;
-            background: rgba(10, 13, 20, 0.84);
-            border: 2px solid #596785;
-            box-shadow: 3px 3px 0 #000000;
-            padding: 6px 8px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 2px;
             text-align: center;
         }
 
         .truck-panel.drive-in {
-            animation: truckRoll 0.34s steps(6);
+            animation: truckRoll 0.36s steps(6);
         }
 
         @keyframes truckRoll {
-            0% { transform: translateX(-34px); opacity: 0.35; }
-            75% { transform: translateX(3px); opacity: 1; }
+            0% { transform: translateX(-42px); opacity: 0.3; }
+            75% { transform: translateX(4px); opacity: 1; }
             100% { transform: translateX(0); opacity: 1; }
         }
 
         .truck-sprite {
-            width: 112px;
-            height: 56px;
+            width: 184px;
+            height: 86px;
             image-rendering: pixelated;
             margin-bottom: 2px;
+            filter: drop-shadow(0 5px 0 rgba(0, 0, 0, 0.55));
         }
 
         .driver-name {
-            font-size: 0.62rem;
+            display: inline-block;
+            background: rgba(10, 13, 20, 0.85);
+            border: 1px solid #4e5970;
+            padding: 2px 7px;
+            font-size: 0.58rem;
             font-weight: 700;
             color: var(--yellow);
             line-height: 1.2;
+            text-shadow: 1px 1px 0 #000000;
         }
 
         .driver-quote {
-            font-size: 0.56rem;
-            color: #cbd5e1;
+            font-size: 0.55rem;
+            color: #e2e8f0;
             line-height: 1.2;
-            margin-top: 2px;
+            margin-top: 3px;
+            text-shadow: 1px 1px 0 #000000;
         }
 
         /* Active Cargo Card (Center) */
@@ -1126,12 +1133,12 @@
                 width: 100%;
                 flex-direction: row;
                 align-items: center;
-                justify-content: flex-start;
-                gap: 8px;
-                padding: 4px 8px;
+                justify-content: center;
+                gap: 10px;
+                padding: 2px 4px;
                 text-align: left;
             }
-            .truck-sprite { width: 68px; height: 34px; margin: 0; flex-shrink: 0; }
+            .truck-sprite { width: 126px; height: 59px; margin: 0; flex-shrink: 0; }
             .scrap-card { width: 58%; padding: 6px 7px; }
             .scrap-sprite { width: 44px; height: 44px; }
             .scrap-name { font-size: 0.68rem; }
@@ -1408,58 +1415,58 @@
         // ======================================================================
         const CUSTOMERS = [
             {
-                name: 'Opa Herbert (Kombi + Anhänger)',
+                name: 'Opa Herbert • Kombi & Anhänger',
                 quote: '„Hab endlich die Garage aufgeräumt!“',
                 arrivalLines: [
                     '„Guck mal, Opa Herbert rollt mit dem Anhänger vor – mal sehen, was er diesmal ausgräbt!“',
                     '„Opa Herbert wieder! Seine Garage muss so groß sein wie halb Zülpich!“'
                 ],
-                svg: '<svg viewBox="0 0 32 16" shape-rendering="crispEdges" width="100%" height="100%"><rect x="2" y="7" width="10" height="5" fill="#64748b"/><rect x="3" y="5" width="8" height="2" fill="#f59e0b"/><rect x="12" y="10" width="2" height="1" fill="#94a3b8"/><rect x="14" y="6" width="12" height="6" fill="#dc2626"/><rect x="16" y="4" width="7" height="3" fill="#ef4444"/><rect x="20" y="5" width="3" height="2" fill="#bae6fd"/><rect x="26" y="8" width="4" height="4" fill="#b91c1c"/><rect x="5" y="11" width="3" height="3" fill="#0f172a"/><rect x="16" y="11" width="3" height="3" fill="#0f172a"/><rect x="25" y="11" width="3" height="3" fill="#0f172a"/></svg>'
+                svg: '<svg viewBox="0 0 64 30" shape-rendering="crispEdges" width="100%" height="100%"><rect x="2" y="25" width="60" height="2" fill="#0b0e16" opacity="0.5"/><rect x="2" y="13" width="21" height="9" fill="#64748b"/><rect x="3" y="14" width="19" height="7" fill="#94a3b8"/><rect x="4" y="15" width="17" height="1" fill="#475569"/><rect x="4" y="10" width="5" height="3" fill="#ea580c"/><rect x="9" y="9" width="6" height="4" fill="#cbd5e1"/><rect x="15" y="11" width="6" height="2" fill="#eab308"/><rect x="23" y="19" width="5" height="2" fill="#334155"/><rect x="28" y="13" width="32" height="9" fill="#b91c1c"/><rect x="29" y="14" width="30" height="7" fill="#dc2626"/><rect x="31" y="7" width="18" height="7" fill="#dc2626"/><rect x="32" y="8" width="16" height="5" fill="#ef4444"/><rect x="33" y="9" width="6" height="4" fill="#bae6fd"/><rect x="41" y="9" width="7" height="4" fill="#7dd3fc"/><rect x="44" y="10" width="3" height="3" fill="#f5c6a5"/><rect x="44" y="9" width="3" height="1" fill="#e2e8f0"/><rect x="49" y="13" width="1" height="2" fill="#1e293b"/><rect x="40" y="15" width="2" height="1" fill="#1e293b"/><rect x="28" y="15" width="2" height="3" fill="#f87171"/><rect x="58" y="15" width="2" height="3" fill="#fef08a"/><rect x="27" y="20" width="34" height="2" fill="#1e293b"/><rect x="9" y="20" width="6" height="6" fill="#0f172a"/><rect x="11" y="22" width="2" height="2" fill="#cbd5e1"/><rect x="33" y="20" width="6" height="6" fill="#0f172a"/><rect x="35" y="22" width="2" height="2" fill="#cbd5e1"/><rect x="50" y="20" width="6" height="6" fill="#0f172a"/><rect x="52" y="22" width="2" height="2" fill="#cbd5e1"/></svg>'
             },
             {
-                name: 'Klempner-Tobi (Sprinter)',
+                name: 'Klempner-Tobi • Sprinter',
                 quote: '„Frisch von der Baustelle!“',
                 arrivalLines: [
                     '„Klempner-Tobi im Sprinter! Wenn der so breit grinst, liegt hinten bestimmt gutes Metall!“',
                     '„Tobi fährt vor! Mach schon mal Platz, der hat den ganzen Kasten voll!“'
                 ],
-                svg: '<svg viewBox="0 0 32 16" shape-rendering="crispEdges" width="100%" height="100%"><rect x="4" y="4" width="17" height="8" fill="#f1f5f9"/><rect x="5" y="6" width="14" height="2" fill="#0284c7"/><rect x="21" y="5" width="7" height="7" fill="#e2e8f0"/><rect x="23" y="6" width="4" height="3" fill="#7dd3fc"/><rect x="27" y="9" width="2" height="2" fill="#facc15"/><rect x="7" y="11" width="4" height="3" fill="#0f172a"/><rect x="22" y="11" width="4" height="3" fill="#0f172a"/></svg>'
+                svg: '<svg viewBox="0 0 64 30" shape-rendering="crispEdges" width="100%" height="100%"><rect x="6" y="25" width="52" height="2" fill="#0b0e16" opacity="0.5"/><rect x="11" y="4" width="28" height="2" fill="#475569"/><rect x="13" y="3" width="22" height="1" fill="#f97316"/><rect x="8" y="6" width="36" height="16" fill="#cbd5e1"/><rect x="9" y="7" width="34" height="14" fill="#f8fafc"/><rect x="10" y="13" width="32" height="3" fill="#0284c7"/><rect x="22" y="10" width="8" height="2" fill="#0369a1"/><rect x="44" y="7" width="12" height="15" fill="#e2e8f0"/><rect x="45" y="8" width="10" height="13" fill="#f8fafc"/><rect x="46" y="9" width="8" height="5" fill="#7dd3fc"/><rect x="48" y="10" width="3" height="4" fill="#f5c6a5"/><rect x="48" y="9" width="3" height="1" fill="#78350f"/><rect x="54" y="14" width="3" height="8" fill="#cbd5e1"/><rect x="55" y="16" width="2" height="3" fill="#fef08a"/><rect x="8" y="16" width="2" height="3" fill="#ef4444"/><rect x="7" y="20" width="51" height="2" fill="#1e293b"/><rect x="14" y="19" width="7" height="7" fill="#0f172a"/><rect x="16" y="21" width="3" height="3" fill="#cbd5e1"/><rect x="45" y="19" width="7" height="7" fill="#0f172a"/><rect x="47" y="21" width="3" height="3" fill="#cbd5e1"/></svg>'
             },
             {
-                name: 'Bauer Jupp (Traktor + Kipper)',
+                name: 'Bauer Jupp • Traktor & Kipper',
                 quote: '„Platz da, schweres Gerät!“',
                 arrivalLines: [
                     '„Bauer Jupp mit dem Traktor! Wenn der auf die Brückenwaage fährt, wackelt mein Kaffee!“',
                     '„Jupp kommt vom Feld direkt auf den Hof – da wiegt jedes Teil gefühlt ’ne Tonne!“'
                 ],
-                svg: '<svg viewBox="0 0 32 16" shape-rendering="crispEdges" width="100%" height="100%"><rect x="2" y="6" width="11" height="6" fill="#475569"/><rect x="3" y="4" width="9" height="2" fill="#94a3b8"/><rect x="13" y="10" width="3" height="1" fill="#cbd5e1"/><rect x="16" y="4" width="6" height="7" fill="#16a34a"/><rect x="17" y="5" width="4" height="3" fill="#bae6fd"/><rect x="22" y="7" width="7" height="5" fill="#15803d"/><rect x="26" y="3" width="1" height="4" fill="#1e293b"/><rect x="6" y="11" width="3" height="3" fill="#0f172a"/><rect x="16" y="9" width="5" height="5" fill="#0f172a"/><rect x="25" y="11" width="3" height="3" fill="#0f172a"/></svg>'
+                svg: '<svg viewBox="0 0 64 30" shape-rendering="crispEdges" width="100%" height="100%"><rect x="2" y="25" width="60" height="2" fill="#0b0e16" opacity="0.5"/><rect x="3" y="11" width="24" height="10" fill="#475569"/><rect x="4" y="12" width="22" height="8" fill="#64748b"/><rect x="5" y="8" width="7" height="3" fill="#94a3b8"/><rect x="12" y="7" width="6" height="4" fill="#334155"/><rect x="18" y="9" width="7" height="2" fill="#cbd5e1"/><rect x="27" y="19" width="6" height="2" fill="#1e293b"/><rect x="33" y="6" width="13" height="14" fill="#15803d"/><rect x="34" y="7" width="11" height="7" fill="#bae6fd"/><rect x="37" y="9" width="4" height="5" fill="#f5c6a5"/><rect x="36" y="8" width="6" height="1" fill="#166534"/><rect x="32" y="5" width="15" height="2" fill="#16a34a"/><rect x="46" y="12" width="13" height="8" fill="#16a34a"/><rect x="47" y="13" width="11" height="6" fill="#22c55e"/><rect x="52" y="6" width="2" height="6" fill="#1e293b"/><rect x="53" y="4" width="2" height="2" fill="#94a3b8" opacity="0.7"/><rect x="58" y="14" width="2" height="3" fill="#fef08a"/><rect x="10" y="19" width="7" height="7" fill="#0f172a"/><rect x="12" y="21" width="3" height="3" fill="#94a3b8"/><rect x="34" y="16" width="10" height="10" fill="#0f172a"/><rect x="37" y="19" width="4" height="4" fill="#facc15"/><rect x="51" y="19" width="7" height="7" fill="#0f172a"/><rect x="53" y="21" width="3" height="3" fill="#facc15"/></svg>'
             },
             {
-                name: 'Dachdecker-Kalle (Pritsche)',
+                name: 'Dachdecker-Kalle • Pritsche',
                 quote: '„Direkt vom Dach runter!“',
                 arrivalLines: [
                     '„Dachdecker-Kalle mit der gelben Pritsche! Der bringt gern feine Dachrinnen & Bleche.“',
                     '„Kalle ist da! Schau genau hin, was er heute vom Dach abgeschraubt hat!“'
                 ],
-                svg: '<svg viewBox="0 0 32 16" shape-rendering="crispEdges" width="100%" height="100%"><rect x="3" y="8" width="14" height="4" fill="#ca8a04"/><rect x="4" y="6" width="12" height="2" fill="#ea580c"/><rect x="17" y="4" width="10" height="8" fill="#eab308"/><rect x="21" y="5" width="5" height="3" fill="#bae6fd"/><rect x="27" y="8" width="2" height="4" fill="#ca8a04"/><rect x="6" y="11" width="4" height="3" fill="#0f172a"/><rect x="21" y="11" width="4" height="3" fill="#0f172a"/></svg>'
+                svg: '<svg viewBox="0 0 64 30" shape-rendering="crispEdges" width="100%" height="100%"><rect x="4" y="25" width="56" height="2" fill="#0b0e16" opacity="0.5"/><rect x="5" y="14" width="31" height="7" fill="#92400e"/><rect x="6" y="15" width="29" height="5" fill="#ca8a04"/><rect x="7" y="11" width="12" height="3" fill="#ea580c"/><rect x="19" y="10" width="14" height="4" fill="#94a3b8"/><rect x="36" y="7" width="19" height="15" fill="#ca8a04"/><rect x="37" y="8" width="17" height="13" fill="#eab308"/><rect x="42" y="5" width="4" height="2" fill="#f97316"/><rect x="43" y="9" width="10" height="5" fill="#7dd3fc"/><rect x="46" y="10" width="4" height="4" fill="#f5c6a5"/><rect x="46" y="9" width="4" height="1" fill="#1e293b"/><rect x="55" y="13" width="3" height="8" fill="#ca8a04"/><rect x="56" y="16" width="2" height="3" fill="#fef08a"/><rect x="5" y="16" width="2" height="2" fill="#ef4444"/><rect x="5" y="20" width="54" height="2" fill="#1e293b"/><rect x="13" y="19" width="7" height="7" fill="#0f172a"/><rect x="15" y="21" width="3" height="3" fill="#cbd5e1"/><rect x="45" y="19" width="7" height="7" fill="#0f172a"/><rect x="47" y="21" width="3" height="3" fill="#cbd5e1"/></svg>'
             },
             {
-                name: 'Entrümpler-Rolf (Kastenwagen)',
+                name: 'Entrümpler-Rolf • Kastenwagen',
                 quote: '„Alles raus aus Omas Keller!“',
                 arrivalLines: [
                     '„Vorsicht, Entrümpler-Rolf! Der versucht gern mal, ’nen alten Toaster unterzujubeln!“',
                     '„Rolf leert wieder halbe Häuser – Augen auf wegen E-Schrott!“'
                 ],
-                svg: '<svg viewBox="0 0 32 16" shape-rendering="crispEdges" width="100%" height="100%"><rect x="3" y="3" width="18" height="9" fill="#64748b"/><rect x="5" y="5" width="14" height="5" fill="#475569"/><rect x="21" y="5" width="7" height="7" fill="#94a3b8"/><rect x="23" y="6" width="4" height="3" fill="#bae6fd"/><rect x="7" y="11" width="4" height="3" fill="#0f172a"/><rect x="22" y="11" width="4" height="3" fill="#0f172a"/></svg>'
+                svg: '<svg viewBox="0 0 64 30" shape-rendering="crispEdges" width="100%" height="100%"><rect x="4" y="25" width="56" height="2" fill="#0b0e16" opacity="0.5"/><rect x="5" y="5" width="35" height="16" fill="#475569"/><rect x="6" y="6" width="33" height="14" fill="#64748b"/><rect x="8" y="8" width="29" height="10" fill="#475569"/><rect x="10" y="10" width="25" height="6" fill="#64748b"/><rect x="40" y="9" width="16" height="13" fill="#64748b"/><rect x="41" y="10" width="14" height="11" fill="#94a3b8"/><rect x="44" y="11" width="10" height="4" fill="#bae6fd"/><rect x="47" y="12" width="3" height="3" fill="#f5c6a5"/><rect x="56" y="14" width="2" height="7" fill="#475569"/><rect x="56" y="16" width="2" height="3" fill="#fef08a"/><rect x="5" y="16" width="2" height="3" fill="#ef4444"/><rect x="5" y="20" width="54" height="2" fill="#1e293b"/><rect x="13" y="19" width="7" height="7" fill="#0f172a"/><rect x="15" y="21" width="3" height="3" fill="#cbd5e1"/><rect x="46" y="19" width="7" height="7" fill="#0f172a"/><rect x="48" y="21" width="3" height="3" fill="#cbd5e1"/></svg>'
             },
             {
-                name: 'Nachbarin Bärbel (Kleinwagen)',
+                name: 'Nachbarin Bärbel • Kleinwagen',
                 quote: '„Kofferraum bis oben voll!“',
                 arrivalLines: [
                     '„Nachbarin Bärbel im blauen Flitzer! Unglaublich, was die alles in den Kofferraum kriegt!“',
                     '„Bärbel schaut vorbei – mal gucken, was heute aus dem Kofferraum purzelt!“'
                 ],
-                svg: '<svg viewBox="0 0 32 16" shape-rendering="crispEdges" width="100%" height="100%"><rect x="6" y="7" width="20" height="5" fill="#2563eb"/><rect x="10" y="4" width="11" height="4" fill="#3b82f6"/><rect x="12" y="5" width="3" height="2" fill="#bae6fd"/><rect x="16" y="5" width="4" height="2" fill="#bae6fd"/><rect x="25" y="9" width="2" height="2" fill="#fde047"/><rect x="9" y="11" width="4" height="3" fill="#0f172a"/><rect x="20" y="11" width="4" height="3" fill="#0f172a"/></svg>'
+                svg: '<svg viewBox="0 0 64 30" shape-rendering="crispEdges" width="100%" height="100%"><rect x="9" y="25" width="46" height="2" fill="#0b0e16" opacity="0.5"/><rect x="11" y="13" width="42" height="9" fill="#1d4ed8"/><rect x="12" y="14" width="40" height="7" fill="#2563eb"/><rect x="17" y="7" width="24" height="7" fill="#2563eb"/><rect x="19" y="8" width="20" height="5" fill="#3b82f6"/><rect x="20" y="9" width="8" height="4" fill="#bae6fd"/><rect x="30" y="9" width="9" height="4" fill="#7dd3fc"/><rect x="33" y="10" width="3" height="3" fill="#f5c6a5"/><rect x="32" y="9" width="5" height="2" fill="#eab308"/><rect x="11" y="10" width="4" height="3" fill="#ea580c"/><rect x="51" y="16" width="3" height="3" fill="#fef08a"/><rect x="11" y="16" width="2" height="3" fill="#ef4444"/><rect x="10" y="20" width="44" height="2" fill="#1e293b"/><rect x="17" y="19" width="7" height="7" fill="#0f172a"/><rect x="19" y="21" width="3" height="3" fill="#e2e8f0"/><rect x="41" y="19" width="7" height="7" fill="#0f172a"/><rect x="43" y="21" width="3" height="3" fill="#e2e8f0"/></svg>'
             }
         ];
 
