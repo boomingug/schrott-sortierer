@@ -320,33 +320,55 @@
             z-index: 1;
         }
 
-        /* Prominent iconic Blue Scrap Crane clearly visible in gameplay! */
+        /* Prominent iconic Blue Scrap Crane loading a Shipping Container! */
         .crane-svg {
             position: absolute;
-            top: 84px;
-            right: 14px;
-            width: 148px;
-            height: 112px;
+            top: 82px;
+            right: 10px;
+            width: 224px;
+            height: 122px;
             opacity: 1;
             pointer-events: none;
             z-index: 3;
-            transform-origin: 78% 88%;
             filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.55));
-            animation: craneSway 3.6s steps(6) infinite alternate;
+            overflow: visible;
         }
 
-        .crane-svg.crane-grab {
-            animation: craneGrab 0.45s steps(4);
+        .crane-arm-group {
+            transform-origin: 64px 28px;
+            animation: boomMove 4.2s steps(10) infinite;
         }
 
-        @keyframes craneSway {
-            0% { transform: rotate(-2deg); }
-            100% { transform: rotate(3deg); }
+        .crane-claw-load {
+            animation: clawCarry 4.2s steps(10) infinite;
         }
 
-        @keyframes craneGrab {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            45% { transform: translateY(6px) rotate(-5deg); }
+        .falling-scrap {
+            animation: scrapDrop 4.2s steps(8) infinite;
+        }
+
+        .crane-svg.crane-grab .crane-arm-group {
+            filter: brightness(1.18);
+        }
+
+        @keyframes boomMove {
+            0%, 10%   { transform: rotate(10deg); }
+            30%, 40%  { transform: rotate(-6deg); }
+            55%, 70%  { transform: rotate(-16deg); }
+            85%, 100% { transform: rotate(10deg); }
+        }
+
+        @keyframes clawCarry {
+            0%, 12%   { opacity: 0; }
+            15%, 56%  { opacity: 1; }
+            58%, 100% { opacity: 0; }
+        }
+
+        @keyframes scrapDrop {
+            0%, 56%   { opacity: 0; transform: translate(0, 0); }
+            58%       { opacity: 1; transform: translate(0, 0); }
+            72%       { opacity: 1; transform: translate(0, 11px); }
+            76%, 100% { opacity: 0; transform: translate(0, 14px); }
         }
 
         /* KLAUS ROW */
@@ -1163,7 +1185,7 @@
             .led-pill { padding: 2px 5px; }
             .led-num { font-size: 0.56rem; }
             .px-meter { display: none; }
-            .crane-svg { top: 72px; right: 6px; width: 108px; height: 82px; opacity: 0.95; }
+            .crane-svg { top: 68px; right: 4px; width: 156px; height: 85px; opacity: 0.96; }
             .forklift { width: 78px; height: 48px; }
             .forklift-1 { top: 22%; }
             .forklift-2 { bottom: 186px; }
@@ -1303,34 +1325,67 @@
             <rect x="14" y="16" width="2" height="2" fill="#94a3b8"/>
         </svg>
 
-        <!-- Iconic Blue Scrap Crane (Schrottplatz mit dem blauen Kran Zülpich) -->
-        <svg class="crane-svg" id="blueCrane" viewBox="0 0 44 34" shape-rendering="crispEdges" aria-hidden="true">
-            <!-- Base & Cab on the right -->
-            <rect x="26" y="27" width="16" height="5" fill="#1e293b"/>
-            <rect x="28" y="29" width="3" height="3" fill="#0f172a"/>
-            <rect x="37" y="29" width="3" height="3" fill="#0f172a"/>
-            <rect x="27" y="19" width="14" height="8" fill="#1d4ed8"/>
-            <rect x="28" y="20" width="12" height="6" fill="#2563eb"/>
-            <rect x="29" y="21" width="5" height="4" fill="#bae6fd"/>
-            <rect x="35" y="22" width="4" height="2" fill="#F67400"/>
-            <!-- Hydraulic Boom reaching left into sky -->
-            <rect x="24" y="14" width="6" height="6" fill="#1d4ed8"/>
-            <rect x="25" y="15" width="4" height="4" fill="#3b82f6"/>
-            <rect x="20" y="9" width="7" height="6" fill="#1d4ed8"/>
-            <rect x="21" y="10" width="5" height="4" fill="#3b82f6"/>
-            <rect x="14" y="5" width="9" height="5" fill="#1d4ed8"/>
-            <rect x="15" y="6" width="7" height="3" fill="#60a5fa"/>
-            <rect x="7" y="4" width="10" height="4" fill="#1d4ed8"/>
-            <rect x="8" y="5" width="8" height="2" fill="#60a5fa"/>
-            <!-- Cable & Orange-Peel Scrap Grabber Claw -->
-            <rect x="8" y="8" width="2" height="6" fill="#0f172a"/>
-            <rect x="6" y="14" width="6" height="3" fill="#1d4ed8"/>
-            <rect x="7" y="15" width="4" height="1" fill="#93c5fd"/>
-            <rect x="4" y="17" width="2" height="5" fill="#2563eb"/>
-            <rect x="8" y="17" width="2" height="5" fill="#1e40af"/>
-            <rect x="12" y="17" width="2" height="5" fill="#2563eb"/>
-            <rect x="5" y="22" width="2" height="2" fill="#0f172a"/>
-            <rect x="11" y="22" width="2" height="2" fill="#0f172a"/>
+        <!-- Iconic Blue Scrap Crane Moving Scrap Into a Shipping Container -->
+        <svg class="crane-svg" id="blueCrane" viewBox="0 0 84 46" shape-rendering="crispEdges" aria-hidden="true">
+            <!-- Shipping / Roll-Off Container on the left (open top with scrap pile) -->
+            <rect x="2" y="29" width="32" height="14" fill="#1e293b"/>
+            <rect x="3" y="30" width="30" height="12" fill="#334155"/>
+            <!-- Corrugated shipping container ribs -->
+            <rect x="6" y="31" width="2" height="10" fill="#475569"/>
+            <rect x="11" y="31" width="2" height="10" fill="#475569"/>
+            <rect x="16" y="31" width="2" height="10" fill="#475569"/>
+            <rect x="21" y="31" width="2" height="10" fill="#475569"/>
+            <rect x="26" y="31" width="2" height="10" fill="#475569"/>
+            <rect x="3" y="30" width="30" height="2" fill="#F67400"/>
+            <!-- Existing scrap heaped inside the shipping container -->
+            <rect x="6" y="27" width="8" height="3" fill="#94a3b8"/>
+            <rect x="14" y="26" width="7" height="4" fill="#ea580c"/>
+            <rect x="21" y="27" width="8" height="3" fill="#64748b"/>
+            <rect x="10" y="25" width="5" height="2" fill="#cbd5e1"/>
+
+            <!-- Falling scrap piece dropping from claw straight into the container -->
+            <g class="falling-scrap">
+                <rect x="16" y="16" width="5" height="3" fill="#ea580c"/>
+                <rect x="17" y="15" width="3" height="2" fill="#ffd43b"/>
+            </g>
+
+            <!-- Small ground scrap pile on the right that the crane picks from -->
+            <rect x="38" y="39" width="14" height="4" fill="#475569"/>
+            <rect x="40" y="36" width="9" height="3" fill="#94a3b8"/>
+            <rect x="42" y="35" width="5" height="2" fill="#ea580c"/>
+
+            <!-- Blue Crane Base & Cab on the far right -->
+            <rect x="58" y="37" width="22" height="6" fill="#0f172a"/>
+            <rect x="61" y="39" width="4" height="4" fill="#334155"/>
+            <rect x="73" y="39" width="4" height="4" fill="#334155"/>
+            <rect x="60" y="26" width="18" height="11" fill="#1d4ed8"/>
+            <rect x="61" y="27" width="16" height="9" fill="#2563eb"/>
+            <rect x="62" y="28" width="6" height="5" fill="#bae6fd"/>
+            <rect x="69" y="30" width="7" height="2" fill="#F67400"/>
+
+            <!-- Animated Hydraulic Boom + Grabber Claw carrying scrap -->
+            <g class="crane-arm-group">
+                <rect x="55" y="19" width="10" height="7" fill="#1d4ed8"/>
+                <rect x="56" y="20" width="8" height="5" fill="#3b82f6"/>
+                <rect x="46" y="12" width="12" height="7" fill="#1d4ed8"/>
+                <rect x="47" y="13" width="10" height="5" fill="#3b82f6"/>
+                <rect x="35" y="8" width="14" height="5" fill="#1d4ed8"/>
+                <rect x="36" y="9" width="12" height="3" fill="#60a5fa"/>
+                <rect x="24" y="9" width="13" height="4" fill="#1d4ed8"/>
+                <rect x="25" y="10" width="11" height="2" fill="#60a5fa"/>
+                <!-- Cable & Orange-Peel Grabber Claw -->
+                <rect x="25" y="13" width="2" height="5" fill="#0f172a"/>
+                <rect x="22" y="18" width="8" height="3" fill="#1d4ed8"/>
+                <rect x="23" y="19" width="6" height="1" fill="#93c5fd"/>
+                <rect x="21" y="21" width="2" height="5" fill="#2563eb"/>
+                <rect x="25" y="21" width="2" height="5" fill="#1e40af"/>
+                <rect x="29" y="21" width="2" height="5" fill="#2563eb"/>
+                <!-- Scrap chunk held inside the claw while swinging to container -->
+                <g class="crane-claw-load">
+                    <rect x="23" y="22" width="6" height="4" fill="#ea580c"/>
+                    <rect x="24" y="21" width="4" height="2" fill="#ffd43b"/>
+                </g>
+            </g>
         </svg>
 
         <!-- ANIMATED KLAUS + WITTY SPEECH BUBBLE -->
