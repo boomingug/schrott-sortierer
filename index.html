@@ -359,6 +359,38 @@
             85%, 100% { transform: translate(0px, 0px) rotate(0deg); }
         }
 
+        /* Black Office & Cashier Container with Laura (blonde girl) on the left skyline */
+        .office-svg {
+            position: absolute;
+            top: 88px;
+            left: 10px;
+            width: 138px;
+            height: 92px;
+            pointer-events: none;
+            z-index: 3;
+            image-rendering: pixelated;
+            filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.55));
+        }
+
+        .laura-bob {
+            transform-origin: 31px 28px;
+            animation: lauraIdle 2.2s steps(3) infinite;
+        }
+
+        @keyframes lauraIdle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-1px); }
+        }
+
+        .office-svg.cash-ping .laura-bob {
+            animation: lauraCheer 0.45s steps(3);
+        }
+
+        @keyframes lauraCheer {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2.5px); }
+        }
+
         .crane-svg.crane-grab .crane-arm-group {
             filter: brightness(1.18);
         }
@@ -1198,6 +1230,7 @@
             .led-num { font-size: 0.56rem; }
             .px-meter { display: none; }
             .crane-svg { top: 66px; right: 2px; width: 174px; height: 96px; opacity: 0.98; }
+            .office-svg { top: 72px; left: 4px; width: 104px; height: 69px; }
             .forklift { width: 78px; height: 48px; }
             .forklift-1 { top: 22%; }
             .forklift-2 { bottom: 186px; }
@@ -1335,6 +1368,58 @@
             <rect x="5" y="16" width="2" height="2" fill="#94a3b8"/>
             <rect x="12" y="14" width="5" height="5" fill="#0f172a"/>
             <rect x="14" y="16" width="2" height="2" fill="#94a3b8"/>
+        </svg>
+
+        <!-- Black Office & Cashier Container with Laura (Blonde Girl) -->
+        <svg class="office-svg" id="officeContainer" viewBox="0 0 54 36" shape-rendering="crispEdges" aria-hidden="true">
+            <!-- Orange KASSE Sign on Roof -->
+            <rect x="14" y="2" width="26" height="6" fill="#0f172a"/>
+            <rect x="15" y="3" width="24" height="4" fill="#F67400"/>
+            <!-- Pixel K A S S E bars -->
+            <text x="27" y="6.6" font-family="monospace" font-size="4.4" font-weight="900" fill="#000000" text-anchor="middle" letter-spacing="0.6">KASSE</text>
+            <!-- Black Anthracite Office Container Body -->
+            <rect x="2" y="8" width="50" height="26" fill="#0b0d12"/>
+            <rect x="3" y="9" width="48" height="24" fill="#181c24"/>
+            <!-- Subtle vertical container corrugation -->
+            <rect x="5" y="10" width="1" height="22" fill="#232936"/>
+            <rect x="8" y="10" width="1" height="22" fill="#232936"/>
+            <rect x="45" y="10" width="1" height="22" fill="#232936"/>
+            <rect x="48" y="10" width="1" height="22" fill="#232936"/>
+            <!-- Orange Schmitz Roof Trim -->
+            <rect x="2" y="8" width="50" height="2" fill="#F67400"/>
+            <!-- Left Office Door with Glass Pane -->
+            <rect x="10" y="13" width="9" height="20" fill="#0f172a"/>
+            <rect x="11" y="14" width="7" height="19" fill="#262d3d"/>
+            <rect x="12" y="15" width="5" height="8" fill="#fef3c7" opacity="0.85"/>
+            <rect x="17" y="24" width="1" height="2" fill="#F67400"/>
+            <!-- Warm Lit Cashier Window with Blonde LAURA Inside -->
+            <rect x="22" y="13" width="20" height="15" fill="#0f172a"/>
+            <rect x="23" y="14" width="18" height="13" fill="#fff3c4"/>
+            <!-- Laura (Blonde Girl) at the Cashier Counter -->
+            <g class="laura-bob">
+                <!-- Blonde hair back & flowing sides -->
+                <rect x="28" y="16" width="8" height="3" fill="#facc15"/>
+                <rect x="27" y="18" width="10" height="6" fill="#eab308"/>
+                <rect x="29" y="16" width="5" height="1" fill="#fef08a"/>
+                <!-- Face -->
+                <rect x="29" y="19" width="6" height="5" fill="#fbd3b6"/>
+                <!-- Eyes & friendly smile -->
+                <rect x="30" y="20" width="1" height="1" fill="#0f172a"/>
+                <rect x="33" y="20" width="1" height="1" fill="#0f172a"/>
+                <rect x="31" y="22" width="2" height="1" fill="#e11d48"/>
+                <!-- Blonde hair strands framing face -->
+                <rect x="28" y="19" width="1" height="5" fill="#facc15"/>
+                <rect x="35" y="19" width="1" height="5" fill="#facc15"/>
+                <!-- Shirt & shoulders -->
+                <rect x="27" y="24" width="10" height="3" fill="#F67400"/>
+                <rect x="29" y="24" width="6" height="3" fill="#1e293b"/>
+            </g>
+            <!-- Cashier Counter Ledge & Cash Register / Euro Bills -->
+            <rect x="21" y="27" width="22" height="2" fill="#64748b"/>
+            <rect x="24" y="25" width="3" height="2" fill="#22c55e"/>
+            <rect x="37" y="24" width="4" height="3" fill="#334155"/>
+            <!-- Ground shadow -->
+            <rect x="1" y="34" width="52" height="2" fill="#05070c" opacity="0.6"/>
         </svg>
 
         <!-- Iconic Blue Scrap Crane Operated by KLAUS, Moving Scrap Into a Shipping Container -->
@@ -2032,7 +2117,7 @@
             hudCash: $('hudCash'), hudStreak: $('hudStreak'), hudTimer: $('hudTimer'), hudWeight: $('hudWeight'),
             smeltBarFill: $('smeltBarFill'), btnTriggerSmelt: $('btnTriggerSmelt'),
             btnAudioToggle: $('btnAudioToggle'), btnLexiconHud: $('btnLexiconHud'),
-            yardArena: $('yardArena'), blueCrane: $('blueCrane'), klausFrame: $('klausFrame'), klausImg: $('klausImg'),
+            yardArena: $('yardArena'), blueCrane: $('blueCrane'), officeContainer: $('officeContainer'), klausFrame: $('klausFrame'), klausImg: $('klausImg'),
             klausBubble: $('klausBubble'), klausSpeech: $('klausSpeech'),
             truckPanel: $('truckPanel'), truckSprite: $('truckSprite'), driverName: $('driverName'), driverQuote: $('driverQuote'),
             activeScrapCard: $('activeScrapCard'), magnetStamp: $('magnetStamp'),
@@ -2194,11 +2279,16 @@
             if (chosenBin === item.bin) {
                 sfx.good();
                 state.correctCount++;
-                // Animate the blue crane grabbing the sorted load!
+                // Animate the blue crane & Laura at the Kasse cheering!
                 if (el.blueCrane) {
                     el.blueCrane.classList.remove('crane-grab');
                     void el.blueCrane.offsetWidth;
                     el.blueCrane.classList.add('crane-grab');
+                }
+                if (el.officeContainer) {
+                    el.officeContainer.classList.remove('cash-ping');
+                    void el.officeContainer.offsetWidth;
+                    el.officeContainer.classList.add('cash-ping');
                 }
                 const mult = Math.min(3, 1 + Math.floor(state.streak / 4) * 0.25);
 
