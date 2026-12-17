@@ -347,6 +347,18 @@
             animation: scrapDrop 4.2s steps(8) infinite;
         }
 
+        .crane-klaus-head {
+            transform-origin: 67px 31px;
+            animation: klausOperate 4.2s steps(6) infinite;
+        }
+
+        @keyframes klausOperate {
+            0%, 10%   { transform: translate(0px, 0px) rotate(0deg); }
+            30%, 40%  { transform: translate(-1px, 0px) rotate(-4deg); }
+            55%, 70%  { transform: translate(-1.5px, 0.5px) rotate(-6deg); }
+            85%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+        }
+
         .crane-svg.crane-grab .crane-arm-group {
             filter: brightness(1.18);
         }
@@ -1391,10 +1403,32 @@
             <rect x="58" y="18" width="25" height="20" fill="#2563eb"/>
             <!-- Cab Roof Beacon -->
             <rect x="65" y="15" width="4" height="2" fill="#ffd43b"/>
-            <!-- Large Glass Window Framing JUST KLAUS'S HEAD behind protective metal bars -->
+            <!-- Glass Window with Smaller Side-Profile Pixel Bald Head of Klaus Moving With the Crane -->
             <rect x="59" y="18" width="17" height="16" fill="#0f172a"/>
             <rect x="60" y="19" width="15" height="14" fill="#bae6fd"/>
-            <image id="craneKlausImg" href="klaus.png" x="56" y="17" width="23" height="31" preserveAspectRatio="xMidYMin slice" clip-path="url(#craneCabClip)" style="image-rendering: pixelated;"/>
+            <g class="crane-klaus-head">
+                <!-- Dark work shirt & tiny gold chain glint at collar -->
+                <rect x="64" y="30" width="8" height="3" fill="#1e293b"/>
+                <rect x="64" y="30" width="4" height="1" fill="#facc15"/>
+                <!-- Neck & Side-Profile Bald Head facing left toward the container -->
+                <rect x="66" y="28" width="4" height="2" fill="#d99364"/>
+                <!-- Bald cranium & face profile -->
+                <rect x="65" y="21" width="6" height="7" fill="#e8a87c"/>
+                <rect x="64" y="22" width="1" height="5" fill="#e8a87c"/>
+                <rect x="63" y="24" width="1" height="2" fill="#e8a87c"/>
+                <!-- Shiny bald-head highlight -->
+                <rect x="67" y="21" width="3" height="1" fill="#fbd3b6"/>
+                <rect x="68" y="22" width="2" height="1" fill="#fbd3b6"/>
+                <!-- Dark brow, eye looking left & ear -->
+                <rect x="64" y="23" width="2" height="1" fill="#1e293b"/>
+                <rect x="64" y="24" width="1" height="1" fill="#0f172a"/>
+                <rect x="69" y="24" width="2" height="2" fill="#d99364"/>
+                <!-- Jaw / slight smile shadow -->
+                <rect x="64" y="27" width="3" height="1" fill="#c98052"/>
+            </g>
+            <!-- Joystick lever in front of Klaus -->
+            <rect x="61" y="29" width="1" height="4" fill="#0f172a"/>
+            <rect x="61" y="28" width="2" height="1" fill="#F67400"/>
             <!-- Vertical Steel Protective Guard Bars in front of the cab window -->
             <rect x="63" y="19" width="0.9" height="14" fill="#0f172a" opacity="0.88"/>
             <rect x="67" y="19" width="0.9" height="14" fill="#0f172a" opacity="0.88"/>
@@ -1998,7 +2032,7 @@
             hudCash: $('hudCash'), hudStreak: $('hudStreak'), hudTimer: $('hudTimer'), hudWeight: $('hudWeight'),
             smeltBarFill: $('smeltBarFill'), btnTriggerSmelt: $('btnTriggerSmelt'),
             btnAudioToggle: $('btnAudioToggle'), btnLexiconHud: $('btnLexiconHud'),
-            yardArena: $('yardArena'), blueCrane: $('blueCrane'), craneKlausImg: $('craneKlausImg'), klausFrame: $('klausFrame'), klausImg: $('klausImg'),
+            yardArena: $('yardArena'), blueCrane: $('blueCrane'), klausFrame: $('klausFrame'), klausImg: $('klausImg'),
             klausBubble: $('klausBubble'), klausSpeech: $('klausSpeech'),
             truckPanel: $('truckPanel'), truckSprite: $('truckSprite'), driverName: $('driverName'), driverQuote: $('driverQuote'),
             activeScrapCard: $('activeScrapCard'), magnetStamp: $('magnetStamp'),
@@ -2034,26 +2068,21 @@
             el.klausFrame.classList.add('talking');
             if (mood === 'ok') {
                 el.klausImg.src = 'klaus.png';
-                if (el.craneKlausImg) el.craneKlausImg.setAttribute('href', 'klaus.png');
                 el.klausBubble.classList.add('mood-ok');
                 el.klausFrame.classList.add('happy');
             } else if (mood === 'err') {
                 el.klausImg.src = 'klaus-stern.png';
-                if (el.craneKlausImg) el.craneKlausImg.setAttribute('href', 'klaus-stern.png');
                 el.klausBubble.classList.add('mood-err');
                 el.klausFrame.classList.add('angry');
                 klausResetTimer = setTimeout(() => {
                     el.klausImg.src = 'klaus.png';
-                    if (el.craneKlausImg) el.craneKlausImg.setAttribute('href', 'klaus.png');
                     el.klausFrame.classList.remove('angry');
                 }, 1150);
             } else if (mood === 'warn') {
                 el.klausImg.src = 'klaus.png';
-                if (el.craneKlausImg) el.craneKlausImg.setAttribute('href', 'klaus.png');
                 el.klausBubble.classList.add('mood-warn');
             } else {
                 el.klausImg.src = 'klaus.png';
-                if (el.craneKlausImg) el.craneKlausImg.setAttribute('href', 'klaus.png');
             }
         }
 
